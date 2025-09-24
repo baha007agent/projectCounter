@@ -1,0 +1,217 @@
+/* ===== style.css ===== */
+:root {
+  --bg1: #ffdee9;
+  --bg2: #b5fffc;
+  --card: #ffffff;
+  --accent: #ff8a00;
+  --muted: #9aa3b2;
+  --glass: rgba(255, 255, 255, 0.12);
+  font-family: Inter, Roboto, 'Segoe UI', Arial, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(255, 200, 200, 0.12), transparent),
+    linear-gradient(135deg, var(--bg1), var(--bg2));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1100px;
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main play card */
+.play-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  box-shadow: 0 10px 30px rgba(12, 18, 30, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.title {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fff1e0, #ffd9b3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(255, 138, 0, 0.12);
+}
+.logo svg {
+  width: 44px;
+  height: 44px;
+}
+h1 {
+  font-size: 20px;
+  margin: 0;
+}
+p.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stage {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+.hamster-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  position: relative;
+}
+.hamster-stage .hamster-plate {
+  width: 240px;
+  height: 160px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fff, #fff1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(0);
+  transition: transform 0.2s;
+}
+
+.stats {
+  display: flex;
+  gap: 12px;
+}
+.stat {
+  background: var(--card);
+  padding: 10px 12px;
+  border-radius: 10px;
+  min-width: 84px;
+  text-align: center;
+  box-shadow: 0 6px 12px rgba(11, 20, 40, 0.04);
+}
+.stat strong {
+  display: block;
+  font-size: 22px;
+}
+.stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.big-btn {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.tap-btn {
+  background: linear-gradient(180deg, var(--accent), #ffb36b);
+  border: none;
+  padding: 18px 26px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 18px;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(255, 138, 0, 0.22);
+  transition: transform 0.07s;
+}
+.tap-btn:active {
+  transform: scale(0.97);
+}
+
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.upgrades .row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.03);
+}
+.upgrades .row:last-child {
+  border-bottom: 0;
+}
+.btn-small {
+  background: var(--card);
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+footer.note {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* hamster svg small bounce */
+@keyframes bob {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.hamster {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+/* responsive */
+@media (max-width: 900px) {
+  .wrap {
+    grid-template-columns: 1fr;
+    max-width: 720px;
+  }
+  .right-panel {
+    order: 2;
+  }
+}
